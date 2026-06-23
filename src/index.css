@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────
+   Global Reset & Base
+────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-sans antialiased;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ──────────────────────────────────────────────
+   Scrollbar Styling
+────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-indigo-400/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-indigo-500/70;
+}
+
+/* ──────────────────────────────────────────────
+   Glassmorphism Card
+────────────────────────────────────────────── */
+.glass-card {
+  @apply backdrop-blur-md bg-white/70 dark:bg-slate-800/70 border border-white/30 dark:border-slate-700/50 rounded-2xl shadow-lg;
+}
+
+.glass-card-sm {
+  @apply backdrop-blur-sm bg-white/60 dark:bg-slate-800/60 border border-white/20 dark:border-slate-700/40 rounded-xl shadow-md;
+}
+
+/* ──────────────────────────────────────────────
+   Gradient Text
+────────────────────────────────────────────── */
+.gradient-text {
+  @apply bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent;
+}
+
+/* ──────────────────────────────────────────────
+   Input Base
+────────────────────────────────────────────── */
+.input-base {
+  @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-white/80 dark:bg-slate-700/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all duration-200;
+}
+
+/* ──────────────────────────────────────────────
+   Button Variants
+────────────────────────────────────────────── */
+.btn-primary {
+  @apply px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/30 hover:shadow-indigo-600/40 transition-all duration-200 active:scale-95;
+}
+
+.btn-secondary {
+  @apply px-5 py-2.5 bg-white/80 dark:bg-slate-700/80 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 font-medium rounded-xl transition-all duration-200 active:scale-95;
+}
+
+.btn-danger {
+  @apply px-5 py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-semibold rounded-xl transition-all duration-200 active:scale-95;
+}
+
+.btn-ghost {
+  @apply px-3 py-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-all duration-150;
+}
+
+/* ──────────────────────────────────────────────
+   Animated Orb Background
+────────────────────────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ──────────────────────────────────────────────
+   Progress Bar
+────────────────────────────────────────────── */
+.progress-bar-track {
+  @apply w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden;
+}
+
+.progress-bar-fill {
+  @apply h-full rounded-full transition-all duration-700 ease-out;
+}
+
+/* ──────────────────────────────────────────────
+   Status Badges
+────────────────────────────────────────────── */
+.badge {
+  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+}
+
+.badge-pending {
+  @apply bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300;
+}
+
+.badge-in-progress {
+  @apply bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300;
+}
+
+.badge-completed {
+  @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300;
+}
+
+.badge-urgent {
+  @apply bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300;
+}
+
+/* ──────────────────────────────────────────────
+   Sidebar
+────────────────────────────────────────────── */
+.nav-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 hover:text-indigo-700 dark:hover:text-indigo-300 transition-all duration-200 cursor-pointer font-medium;
+}
+
+.nav-item.active {
+  @apply bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 shadow-sm;
+}
+
+/* ──────────────────────────────────────────────
+   Countdown Digits
+────────────────────────────────────────────── */
+.countdown-digit {
+  @apply flex flex-col items-center;
+}
+
+.countdown-digit span:first-child {
+  @apply text-2xl font-bold tabular-nums;
+}
+
+.countdown-digit span:last-child {
+  @apply text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wide;
+}
+
+/* ──────────────────────────────────────────────
+   Note Card Colors
+────────────────────────────────────────────── */
+.note-yellow {
+  @apply bg-yellow-100/80 dark:bg-yellow-900/30 border-yellow-200 dark:border-yellow-800;
+}
+
+.note-blue {
+  @apply bg-sky-100/80 dark:bg-sky-900/30 border-sky-200 dark:border-sky-800;
+}
+
+.note-green {
+  @apply bg-emerald-100/80 dark:bg-emerald-900/30 border-emerald-200 dark:border-emerald-800;
+}
+
+.note-purple {
+  @apply bg-purple-100/80 dark:bg-purple-900/30 border-purple-200 dark:border-purple-800;
+}
+
+.note-pink {
+  @apply bg-pink-100/80 dark:bg-pink-900/30 border-pink-200 dark:border-pink-800;
+}
+
+.note-orange {
+  @apply bg-orange-100/80 dark:bg-orange-900/30 border-orange-200 dark:border-orange-800;
+}
+
+/* ──────────────────────────────────────────────
+   Confetti Paper Square Animation
+────────────────────────────────────────────── */
+@keyframes paperFly {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-180px) rotate(720deg) scale(0.3);
+  }
+}
+
+.paper-square {
+  animation: paperFly 1.2s ease-out forwards;
+}
+
+/* ──────────────────────────────────────────────
+   Utility
+────────────────────────────────────────────── */
+.truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
